@@ -1,0 +1,41 @@
+sku,description,category,temperature,case_qty,cases_per_pallet,unit_cost,supplier_id,supplier_name
+SKU-1001,Diced tomatoes 400g can,Dry grocery,AMBIENT,24,80,1.1,SUP-01,Golden Valley Foods
+SKU-1002,Tomato paste 400g can,Dry grocery,AMBIENT,24,80,1.25,SUP-01,Golden Valley Foods
+SKU-1003,Chickpeas 400g can,Dry grocery,AMBIENT,24,80,0.95,SUP-01,Golden Valley Foods
+SKU-1004,Black beans 400g can,Dry grocery,AMBIENT,24,80,0.95,SUP-01,Golden Valley Foods
+SKU-1010,Spaghetti 500g,Dry grocery,AMBIENT,20,60,1.4,SUP-02,Prairie Mills
+SKU-1011,Penne 500g,Dry grocery,AMBIENT,20,60,1.4,SUP-02,Prairie Mills
+SKU-1012,Basmati rice 5kg,Dry grocery,AMBIENT,4,50,11.5,SUP-02,Prairie Mills
+SKU-1013,Rolled oats 1kg,Dry grocery,AMBIENT,12,60,2.8,SUP-02,Prairie Mills
+SKU-1020,Olive oil 1L,Dry grocery,AMBIENT,12,50,9.9,SUP-03,Sunridge Oils
+SKU-1021,Canola oil 2L,Dry grocery,AMBIENT,6,70,6.4,SUP-03,Sunridge Oils
+SKU-1030,Plain flour 2kg,Dry grocery,AMBIENT,10,60,2.3,SUP-02,Prairie Mills
+SKU-1031,White sugar 2kg,Dry grocery,AMBIENT,10,60,2.1,SUP-02,Prairie Mills
+SKU-1040,Peanut butter 375g jar,Dry grocery,AMBIENT,12,70,3.6,SUP-04,Orchard Lane Preserves
+SKU-1041,Strawberry jam 500g jar,Dry grocery,AMBIENT,12,70,3.2,SUP-04,Orchard Lane Preserves
+SKU-2001,Sparkling water 1.5L,Beverages,AMBIENT,6,100,0.9,SUP-05,ClearSpring Beverages
+SKU-2002,Still water 600ml,Beverages,AMBIENT,24,75,0.45,SUP-05,ClearSpring Beverages
+SKU-2003,Orange juice 1L,Beverages,AMBIENT,12,60,2.4,SUP-05,ClearSpring Beverages
+SKU-2004,Apple juice 1L,Beverages,AMBIENT,12,60,2.2,SUP-05,ClearSpring Beverages
+SKU-2010,Cola 375ml can,Beverages,AMBIENT,24,90,0.7,SUP-05,ClearSpring Beverages
+SKU-2011,Energy drink 250ml can,Beverages,AMBIENT,24,90,1.6,SUP-05,ClearSpring Beverages
+SKU-2020,Ground coffee 500g,Beverages,AMBIENT,12,60,8.5,SUP-06,Highland Roasters
+SKU-2021,Black tea 100 bags,Beverages,AMBIENT,12,60,4.2,SUP-06,Highland Roasters
+SKU-3001,Potato chips 150g,Snacks,AMBIENT,12,60,1.8,SUP-07,Crunchtime Snacks
+SKU-3002,Corn chips 200g,Snacks,AMBIENT,12,60,2.0,SUP-07,Crunchtime Snacks
+SKU-3003,Chocolate bar 50g,Snacks,AMBIENT,48,60,0.85,SUP-07,Crunchtime Snacks
+SKU-3004,Muesli bar 6-pack,Snacks,AMBIENT,18,60,2.7,SUP-07,Crunchtime Snacks
+SKU-3005,Salted peanuts 400g,Snacks,AMBIENT,12,60,3.1,SUP-07,Crunchtime Snacks
+SKU-4001,Whole milk 1L,Chilled dairy,CHILLED,12,60,1.3,SUP-08,Green Pastures Dairy
+SKU-4002,Lite milk 1L,Chilled dairy,CHILLED,12,60,1.3,SUP-08,Green Pastures Dairy
+SKU-4003,Greek yogurt 1kg,Chilled dairy,CHILLED,6,80,4.9,SUP-08,Green Pastures Dairy
+SKU-4004,Cheddar block 500g,Chilled dairy,CHILLED,12,60,5.6,SUP-08,Green Pastures Dairy
+SKU-4005,Butter 250g,Chilled dairy,CHILLED,40,40,2.4,SUP-08,Green Pastures Dairy
+SKU-4006,"Free-range eggs, dozen",Chilled dairy,CHILLED,15,60,5.2,SUP-09,Sunny Hen Farms
+SKU-4007,Brie wheel 1kg,Chilled dairy,CHILLED,6,40,14.0,SUP-08,Green Pastures Dairy
+SKU-5001,Frozen peas 1kg,Frozen,FROZEN,10,60,2.6,SUP-10,Polar Harvest Frozen
+SKU-5002,Frozen mixed vegetables 1kg,Frozen,FROZEN,10,60,2.9,SUP-10,Polar Harvest Frozen
+SKU-5003,Vanilla ice cream 2L,Frozen,FROZEN,6,60,4.4,SUP-10,Polar Harvest Frozen
+SKU-5004,Frozen chicken breast 2kg,Frozen,FROZEN,6,50,12.8,SUP-10,Polar Harvest Frozen
+SKU-5005,Fish fillets 1kg,Frozen,FROZEN,8,50,10.5,SUP-10,Polar Harvest Frozen
+SKU-5006,Frozen pizza 400g,Frozen,FROZEN,12,50,3.9,SUP-10,Polar Harvest Frozen

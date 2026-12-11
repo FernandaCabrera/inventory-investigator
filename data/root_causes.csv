@@ -1,0 +1,11 @@
+code,name,description,typical_evidence
+UNSCANNED_CONSUMPTION,Unscanned consumption,"Product was picked or used (canteen, samples, production) without scanning it out.","Odd unit quantities, not whole cases; SHORT_PICK reports at the pick face; no adjustment or order explains it."
+MISLABELED_PALLET,Mislabelled pallet,The pallet label says one SKU but the product inside is another.,Mirror pair: one SKU short and another SKU over by the same units; the counter finds the second SKU on an LPN the system has as the first; the receipt matched the PO and was scanned.
+LOST_PALLET,Lost pallet,"A pallet exists in the system but has no real location: never put away, or dropped mid-move.",LPN still at a receiving dock or a forklift transit location days later; no PUTAWAY or drop; PO received exactly once; the count finds nothing there.
+UNCONFIRMED_DISPATCH,Unconfirmed dispatch,"The order was picked and left on the truck, but nobody confirmed the shipment.",PICK to an outbound dock with no SHIP_CONFIRM for that order; stock still sitting at the dock in the system; other orders are confirmed the same day.
+UOM_ERROR,Unit of measure error,"Cases entered as units, or units entered as cases.",Receipt unit differs from the PO line unit; the difference equals quantity x (units per case - 1).
+DUPLICATE_ADJUSTMENT,Duplicate manual adjustment,The same stock adjustment was posted twice.,"Two ADJUST rows with the same SKU, quantity, reason and reference, minutes apart."
+DUPLICATE_RECEIPT,Duplicate receipt,"The same delivery was received twice, creating a phantom pallet.",PO line received at twice the ordered quantity; same delivery note twice; the second receipt keyed on a desktop and never scanned by RF.
+WRONG_SKU_RECEIPT,Receipt on the wrong SKU,Goods were received against a SKU that is not the one delivered.,Receipt SKU is not the SKU on the PO line; mirror pair with the SKU that was actually delivered; usually keyed on a desktop.
+UNRECORDED_DAMAGE,Unrecorded damage or shrink,"Product was damaged, spoiled or thrown away and nobody wrote it off.",INCIDENT report with no matching ADJUST; loss in whole cases at a reserve location.
+COUNT_ERROR,Physical count error,The system was right; the counter made a mistake.,"All transactions reconcile; a recount matches the system, or the location holds a sealed full pallet untouched since putaway."
