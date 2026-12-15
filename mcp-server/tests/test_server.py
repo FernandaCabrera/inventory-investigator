@@ -51,3 +51,16 @@ def test_api_key_required(monkeypatch):
                                    "clientInfo": {"name": "test", "version": "0"}},
                  headers=HEADERS | {"x-api-key": "secret"})
         assert ok["result"]["serverInfo"]["name"] == "inventory-investigator"
+
+
+def test_api_key_tolerates_spaces_and_logs_rejections(monkeypatch, caplog):
+    monkeypatch.setenv("INV_API_KEY", "secret\n")
+    with TestClient(build_app(), base_url="http://127.0.0.1:8000") as c:
+        init = {"protocolVersion": "2025-06-18", "capabilities": {}, "clientInfo": {"name": "t", "version": "0"}}
+        rpc(c, "initialize", init, headers=HEADERS | {"x-api-key": " secret "})
+        r = c.post("/mcp", headers=HEADERS | {"x-api-key": "wrong"}, json={})
+        assert r.status_code == 401
+        assert c.post("/mcp", headers=HEADERS, json={}).status_code == 401
+    text = caplog.text
+    assert "5 characters, the server key has 6" in text and "no x-api-key header" in text
+    assert "secret" not in text.replace("server key", "")
