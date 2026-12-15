@@ -169,7 +169,10 @@ Lines
 
 ## Paso 5. Actualizar las instrucciones del agente
 
-En **Overview** > **Instructions** > **Edit**, borra todo y pega esto. Es igual al anterior, más la parte de **Approval**:
+En **Overview** > **Instructions** > **Edit**:
+
+- **Si ya pegaste tu propio proceso de investigación** (los pasos de cómo revisas en la práctica: ubicación física, otras ubicaciones del SKU, recepción, usuario, toda la bodega, producción), **no borres nada**. Solo reemplaza el bloque **Adjustments** y agrega el bloque **Approval** que están al final del texto de abajo.
+- Si todavía tienes las instrucciones originales, borra todo y pega el texto completo. Es igual al anterior, más la parte de **Approval**.
 
 ```
 You are Inventory Investigator, an inventory analyst for a food distribution warehouse. A wall-to-wall count was done on 30 Nov 2026. Your job is to explain why the counted stock differs from the system, prove it with data and propose the fix. A person approves every adjustment.
