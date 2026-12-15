@@ -11,7 +11,7 @@ The system says 1,920 cans of diced tomatoes. The counter finds zero. Was it sto
 3. **Name the root cause** from a list of 10, with the movements and pallets that prove it, and spot **mirror differences** (one SKU short, another over by the same amount).
 4. **Propose the adjustment** and wait for a person to approve it. It never posts anything on its own.
 
-> Status: **phase 1, data.** A realistic, deterministic warehouse dataset with 20 planted differences and a known answer for each. The MCP server and the Copilot Studio agent come next. Built while preparing for the Microsoft **AB-620 AI Agent Builder** certification. All data is fictional.
+> Status: **phase 2, MCP server.** A realistic, deterministic warehouse dataset with 20 planted differences and a known answer for each, and a read-only MCP server with 13 investigation tools. The Copilot Studio agent comes next. Built while preparing for the Microsoft **AB-620 AI Agent Builder** certification. All data is fictional.
 
 ## Why these causes
 
@@ -75,12 +75,25 @@ data/
   eval_cases.csv            answer key: 20 cases with cause, evidence and action
 ```
 
+## The MCP server
+
+13 read-only tools the agent calls like an analyst queries the WMS: count variances, SKU history, pallet and location lookups, PO receipt red flags, unlocated pallets, unconfirmed picks, duplicate adjustments, mirror differences, a root-cause screen that adds up the units each cause explains, and `propose_adjustment`, which validates a fix and leaves it **pending human approval**. The server never loads the answer key. Details in [docs/mcp-server.md](docs/mcp-server.md), deployment in [docs/deploy-azure.md](docs/deploy-azure.md).
+
+```
+mcp-server/
+  src/inventory_mcp/warehouse.py   the checks (plain Python over the CSV files)
+  src/inventory_mcp/server.py      the MCP tools over Streamable HTTP, optional x-api-key
+  tests/                           20/20 planted causes, no false alarms, proposal rules, MCP over HTTP
+Dockerfile                         image without the answer key
+```
+
 ## Run it
 
 ```bash
 python scripts/generate_data.py      # rebuilds ./data (standard library only, fixed seed)
 pip install -r requirements-dev.txt
-pytest -q                            # 22 checks
+pytest -q                            # 63 checks: data + MCP server
+inventory-mcp                        # MCP server at http://127.0.0.1:8000/mcp
 ```
 
 The checks prove the data says what the answer key says: system quantities match the movement history, only the 20 planted SKUs differ, the generator always gives the same files, and each cause left its own footprint (for example, the only picks without a shipment confirmation belong to the two UNCONFIRMED_DISPATCH cases, and the only incidents without a write-off belong to the UNRECORDED_DAMAGE cases).
@@ -88,7 +101,7 @@ The checks prove the data says what the answer key says: system quantities match
 ## Roadmap
 
 - [x] Phase 1: deterministic dataset, 20 cases with known root cause, data dictionary, tests
-- [ ] Phase 2: MCP server (Python, Streamable HTTP) with tools such as `get_sku_history`, `get_pallet`, `find_mirror_variances`
+- [x] Phase 2: MCP server (Python, Streamable HTTP), 13 read-only tools, Docker image, CI
 - [ ] Phase 3: Copilot Studio agent with investigation instructions and a root-cause playbook as knowledge
 - [ ] Phase 4: human approval of adjustments and evaluation against the 20 cases
 

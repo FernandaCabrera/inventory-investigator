@@ -11,7 +11,7 @@ El sistema dice 1.920 latas de tomate picado. El contador encuentra cero. ¿Se l
 3. **Nombrar la causa raíz** entre 10 posibles, con los movimientos y pallets que la prueban, y detectar **diferencias espejo** (un SKU falta y otro sobra en la misma cantidad).
 4. **Proponer el ajuste** y esperar a que una persona lo apruebe. Nunca contabiliza nada solo.
 
-> Estado: **fase 1, datos.** Un set de datos de bodega realista y determinista, con 20 diferencias plantadas y la respuesta conocida de cada una. El servidor MCP y el agente en Copilot Studio vienen después. Hecho mientras preparo la certificación Microsoft **AB-620 AI Agent Builder**. Todos los datos son ficticios.
+> Estado: **fase 2, servidor MCP.** Un set de datos de bodega realista y determinista, con 20 diferencias plantadas y la respuesta conocida de cada una, y un servidor MCP de solo lectura con 13 herramientas de investigación. El agente en Copilot Studio viene después. Hecho mientras preparo la certificación Microsoft **AB-620 AI Agent Builder**. Todos los datos son ficticios.
 
 ## Por qué estas causas
 
@@ -38,12 +38,17 @@ Dos casos por causa. Dos pares espejo (CASE-03/04 y CASE-15/16), un señuelo que
 
 Una bodega de distribución de alimentos ficticia: 40 SKU (ambiente, refrigerado, congelado), 347 ubicaciones, 285 pallets, unos 6.900 movimientos en dos meses y un conteo completo el 30 nov 2026. Cada columna está explicada en lenguaje simple en el [diccionario de datos](docs/data-dictionary.es.md).
 
+## El servidor MCP
+
+13 herramientas de solo lectura que el agente usa como una analista consulta el WMS: diferencias del conteo, historia del SKU, consulta de pallets y ubicaciones, alertas de recepción contra la OC, pallets sin ubicar, picks sin confirmar, ajustes duplicados, diferencias espejo, una revisión de causas que suma cuántas unidades explica cada una, y `propose_adjustment`, que valida la corrección y la deja **esperando aprobación de una persona**. El servidor nunca carga la pauta. Detalle en [docs/mcp-server.es.md](docs/mcp-server.es.md) y despliegue en [docs/deploy-azure.md](docs/deploy-azure.md).
+
 ## Cómo correrlo
 
 ```bash
 python scripts/generate_data.py      # regenera ./data (solo biblioteca estándar, semilla fija)
 pip install -r requirements-dev.txt
-pytest -q                            # 22 pruebas
+pytest -q                            # 63 pruebas: datos + servidor MCP
+inventory-mcp                        # servidor MCP en http://127.0.0.1:8000/mcp
 ```
 
 Las pruebas demuestran que los datos dicen lo mismo que la pauta: el stock del sistema calza con la historia de movimientos, solo los 20 SKU plantados tienen diferencia, el generador siempre entrega los mismos archivos y cada causa dejó su propia huella.
@@ -51,7 +56,7 @@ Las pruebas demuestran que los datos dicen lo mismo que la pauta: el stock del s
 ## Próximos pasos
 
 - [x] Fase 1: datos deterministas, 20 casos con causa conocida, diccionario de datos, pruebas
-- [ ] Fase 2: servidor MCP (Python, Streamable HTTP) con herramientas como `get_sku_history`, `get_pallet`, `find_mirror_variances`
+- [x] Fase 2: servidor MCP (Python, Streamable HTTP), 13 herramientas de solo lectura, imagen Docker, CI
 - [ ] Fase 3: agente en Copilot Studio con instrucciones de investigación y un manual de causas como conocimiento
 - [ ] Fase 4: aprobación humana de ajustes y evaluación contra los 20 casos
 
