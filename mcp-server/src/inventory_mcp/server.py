@@ -11,6 +11,8 @@ nothing is ever posted to stock by this server.
 
 from __future__ import annotations
 
+import hmac
+import logging
 import os
 from typing import Any
 
@@ -20,6 +22,9 @@ from starlette.requests import Request
 from starlette.responses import JSONResponse
 
 from .warehouse import Warehouse
+
+log = logging.getLogger("inventory_mcp")
+logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
 
 wh = Warehouse()
 
@@ -153,13 +158,29 @@ def propose_adjustment(sku: str, root_cause: str, explanation: str, evidence_ref
 
 
 class ApiKeyMiddleware(BaseHTTPMiddleware):
+    """Requires header x-api-key on every path except /health.
+
+    Spaces or line breaks around the key (a common copy-paste slip) are ignored on both sides.
+    A rejected call is logged with what arrived, never the key itself, so
+    `az containerapp logs show` tells a missing header from a wrong key.
+    """
+
     def __init__(self, app, api_key: str):
         super().__init__(app)
-        self.api_key = api_key
+        self.api_key = api_key.strip()
 
     async def dispatch(self, request: Request, call_next):
-        if request.url.path != "/health" and request.headers.get("x-api-key") != self.api_key:
-            return JSONResponse({"error": "unauthorized"}, status_code=401)
+        if request.url.path == "/health":
+            return await call_next(request)
+        sent = request.headers.get("x-api-key")
+        if sent is None or not hmac.compare_digest(sent.strip().encode(), self.api_key.encode()):
+            if sent is None:
+                why = "no x-api-key header (headers received: " + ", ".join(sorted(request.headers.keys())) + ")"
+            else:
+                why = f"x-api-key has {len(sent.strip())} characters, the server key has {len(self.api_key)}: wrong key"
+            log.warning("401 %s %s: %s", request.method, request.url.path, why)
+            return JSONResponse({"error": "unauthorized", "detail": "missing or wrong x-api-key header"},
+                                status_code=401)
         return await call_next(request)
 
 
@@ -171,8 +192,12 @@ def build_app():
         return JSONResponse({"status": "ok"})
 
     app.add_route("/health", health)
-    if key := os.environ.get("INV_API_KEY"):
+    key = os.environ.get("INV_API_KEY", "").strip()
+    if key:
         app.add_middleware(ApiKeyMiddleware, api_key=key)
+        log.info("API key required on /mcp (header x-api-key, %d characters)", len(key))
+    else:
+        log.warning("INV_API_KEY is not set: /mcp is open to anyone")
     return app
 
 
