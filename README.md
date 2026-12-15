@@ -102,8 +102,8 @@ The checks prove the data says what the answer key says: system quantities match
 
 - [x] Phase 1: deterministic dataset, 20 cases with known root cause, data dictionary, tests
 - [x] Phase 2: MCP server (Python, Streamable HTTP), 13 read-only tools, Docker image, CI
-- [ ] Phase 3: Copilot Studio agent with investigation instructions and a root-cause playbook as knowledge
-- [ ] Phase 4: human approval of adjustments and evaluation against the 20 cases
+- [x] Phase 3: Copilot Studio agent connected to the MCP server ([instructions](copilot-studio/agent-instructions.md))
+- [ ] Phase 4: human approval of adjustments with Approvals + Dataverse ([design](docs/approval-flow.md)), then evaluation against the 20 cases
 
 ## License
 

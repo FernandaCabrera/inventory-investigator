@@ -57,8 +57,8 @@ Las pruebas demuestran que los datos dicen lo mismo que la pauta: el stock del s
 
 - [x] Fase 1: datos deterministas, 20 casos con causa conocida, diccionario de datos, pruebas
 - [x] Fase 2: servidor MCP (Python, Streamable HTTP), 13 herramientas de solo lectura, imagen Docker, CI
-- [ ] Fase 3: agente en Copilot Studio con instrucciones de investigación y un manual de causas como conocimiento
-- [ ] Fase 4: aprobación humana de ajustes y evaluación contra los 20 casos
+- [x] Fase 3: agente en Copilot Studio conectado al servidor MCP ([instrucciones](copilot-studio/agent-instructions.md))
+- [ ] Fase 4: aprobación humana de ajustes con Approvals + Dataverse ([guía paso a paso](docs/approval-flow.es.md)), y luego evaluación contra los 20 casos
 
 ## Licencia
 
